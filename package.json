@@ -1,0 +1,26 @@
+{
+  "name": "logistics-command-center",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jamescipmonding/logistics-command-center.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jamescipmonding/logistics-command-center/issues"
+  },
+  "homepage": "https://github.com/jamescipmonding/logistics-command-center#readme",
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "pg": "^8.23.1",
+    "pg-copy-streams": "^7.0.0"
+  }
+}
