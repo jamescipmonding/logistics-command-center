@@ -147,7 +147,7 @@ export default function Home() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bucketData}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis <XAxis dataKey="bucket" tick={{ fontSize: 10 }} interval={0} /> tick={{ fontSize: 11 }} />
+                <XAxis dataKey="bucket" tick={{ fontSize: 10 }} interval={0} />
                 <YAxis domain={[1, 5]} />
                 <Tooltip />
                 <Bar dataKey="Avg review score" fill="#16a34a" radius={[4, 4, 0, 0]} />
