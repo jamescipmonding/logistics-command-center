@@ -54,11 +54,27 @@ Analytics objects: `fact_orders` (materialized view), `kpi_summary`, `kpi_monthl
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle. Please check the dataset page for its license terms before reusing the data.
 
-## Possible next steps
+## Interactive filters
 
-- Add date and state filters to the dashboard.
-- Schedule automatic data refreshes (for example with `pg_cron` or a GitHub Action).
-- Build a simple late-delivery risk score.
+Every KPI, chart, and table can be filtered by customer state and purchase date range. A single Postgres function (`dashboard_data`) applies the filters server-side, so the browser makes one request per change.
+
+## Automated pipeline
+
+A scheduled `pg_cron` job rebuilds the analytics tables every day, checks that row counts reconcile, and logs each run to a `pipeline_runs` table. The dashboard shows when the pipeline last ran.
+
+## Late-delivery risk model
+
+Predicts the chance that an order arrives late from its route (seller state to customer state) and package weight band. It uses historical late rates, smoothed toward the overall average so routes with few orders are not over-trusted.
+
+It was validated with a time-based split: trained on orders before 2018 and tested on 2018 orders it had never seen.
+
+| Risk band | Orders | Predicted late | Actually late |
+|---|---|---|---|
+| Low | 36,838 | 3.6% | 5.6% |
+| Medium | 12,177 | 8.0% | 11.6% |
+| High | 3,762 | 13.7% | 16.6% |
+
+Orders in the high-risk band were late about three times as often as low-risk orders. The model slightly under-predicts in every band, because early 2018 had a delivery slump that could not be learned from earlier data.
 
 ## Author
 
