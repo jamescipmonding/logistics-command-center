@@ -15,6 +15,8 @@ import {
   CartesianGrid,
 } from "recharts";
 
+import PipelineStatus from "./PipelineStatus";
+
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
@@ -137,6 +139,7 @@ export default function Home() {
           Delivery performance for {Number(summary.delivered_orders).toLocaleString()} delivered orders
           {filtered ? " (filtered)" : ""} from the Olist Brazilian e-commerce dataset, 2016-2018.
         </p>
+        <PipelineStatus />
       </header>
 
       <section
