@@ -132,7 +132,7 @@ export default function Home() {
     "rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200";
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 bg-gray-50 p-6 text-gray-900">
+    <main className="mx-auto w-full max-w-6xl space-y-6 bg-gray-50 p-6 text-gray-900">
       <header>
         <h1 className="text-3xl font-bold">Logistics Command Center</h1>
         <p className="text-gray-500">
